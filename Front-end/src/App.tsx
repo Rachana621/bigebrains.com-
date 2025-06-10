@@ -41,6 +41,7 @@ import IndustriesConsulting from "./pages/inudustriesSolutiosns/indus_consulting
 import IndustriesNonProfit from "./pages/inudustriesSolutiosns/indus_nonprofit.tsx";
 import Chatbot from '@/components/Chatbot';
 import ScrollToTop from "./components/ScrollToTop";
+import FAQ from "./pages/Faq";
 
 const queryClient = new QueryClient();
 
@@ -84,7 +85,7 @@ const App = () => (
           <Route path="/banks-insurance" element={<IndustriesBanks />} />
           <Route path="/consulting-providers" element={<IndustriesConsulting />} />
           <Route path="/non-profit" element={<IndustriesNonProfit />} />
-
+          <Route path="/faq" element={<FAQ />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
         {/* <ScrollToTop /> */}

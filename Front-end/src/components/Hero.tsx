@@ -3,7 +3,8 @@ import { ChevronRight } from "lucide-react";
 
 const slides = [
 	{
-		image: "https://cdn.prod.website-files.com/66e01bcf271f49df875d1c31/672c93b1e0412d9ddb35beea_Image_2024-10-31T12%3A52%3A29.095Z-RaYgudzLjcTkV8GEdgo9dWGkhWFEh0.webp",
+		 image: "https://cdn.prod.website-files.com/66e01bcf271f49df875d1c31/672c93b1e0412d9ddb35beea_Image_2024-10-31T12%3A52%3A29.095Z-RaYgudzLjcTkV8GEdgo9dWGkhWFEh0.webp",
+		// image: "/lovable-uploads/staffing_image_2.webp",
 		title: "AI Agents",
 		subtitle: "Develop autonomous and reactive AI systems",
 		description:
@@ -17,7 +18,8 @@ const slides = [
 			"Master Large Language Models (LLMs)\nBuild intelligent applications using generative AI tools\nDive into real-world use cases and demos",
 	},
 	{
-		image: "https://img.freepik.com/free-photo/futuristic-business-scene-with-ultra-modern-ambiance_23-2151003763.jpg?ga=GA1.1.1827194027.1745307325&semt=ais_hybrid&w=740",
+		//image: "https://img.freepik.com/free-photo/futuristic-business-scene-with-ultra-modern-ambiance_23-2151003763.jpg?ga=GA1.1.1827194027.1745307325&semt=ais_hybrid&w=740",
+		image: "/lovable-uploads/staffing_image_2.webp",
 		title: "Staffing",
 		subtitle: "Empowering AI-ready talent and organizations",
 		description:

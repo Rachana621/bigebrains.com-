@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import SpeechRecognition, { useSpeechRecognition } from 'react-speech-recognition';
 
 const voiceCommands = [
@@ -11,53 +11,68 @@ const voiceCommands = [
 
 export const useVoiceRecognition = (onResult: (text: string) => void) => {
   const [isListening, setIsListening] = useState(false);
+  const timeoutRef = useRef<NodeJS.Timeout>();
   
   const {
     transcript,
     resetTranscript,
     browserSupportsSpeechRecognition,
     isMicrophoneAvailable
-  } = useSpeechRecognition();
+  } = useSpeechRecognition({
+    commands: [
+      {
+        command: voiceCommands,
+        callback: (command: string) => handleSpeechEnd(command),
+        isFuzzyMatch: true,
+        fuzzyMatchingThreshold: 0.8
+      },
+      {
+        command: '*',
+        callback: (text: string) => handleSpeechEnd(text)
+      }
+    ]
+  });
+
+  const handleSpeechEnd = useCallback((text: string) => {
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+    }
+
+    timeoutRef.current = setTimeout(() => {
+      if (text.trim()) {
+        onResult(text);
+        stopListening();
+      }
+    }, 1000); // Wait 1 second after speech ends before processing
+  }, [onResult]);
 
   useEffect(() => {
     if (transcript) {
-      onResult(transcript);
-      resetTranscript();
+      handleSpeechEnd(transcript);
     }
-  }, [transcript, onResult, resetTranscript]);
+  }, [transcript, handleSpeechEnd]);
 
   const startListening = useCallback(async () => {
     try {
-      await SpeechRecognition.startListening({ continuous: true });
+      resetTranscript();
+      await SpeechRecognition.startListening({ 
+        continuous: false // Changed to false to auto-stop after speech
+      });
       setIsListening(true);
     } catch (error) {
       console.error('Error starting voice recognition:', error);
       setIsListening(false);
     }
-  }, []);
+  }, [resetTranscript]);
 
   const stopListening = useCallback(() => {
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+    }
     SpeechRecognition.stopListening();
     setIsListening(false);
     resetTranscript();
   }, [resetTranscript]);
-
-  const commands = [
-    {
-      command: voiceCommands,
-      callback: (command: string) => {
-        onResult(command);
-      },
-      isFuzzyMatch: true,
-      fuzzyMatchingThreshold: 0.8
-    },
-    {
-      command: '*',
-      callback: (text: string) => {
-        onResult(text);
-      }
-    }
-  ];
 
   return {
     isListening,

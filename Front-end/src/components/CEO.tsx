@@ -15,12 +15,12 @@ const leadershipData = [
     image: "/lovable-uploads/mohansir.webp",
     quote: "We look forward to supercharging our growth with optimism and confidence, ready to seize the many opportunities ahead. Our growth strategy for the emerging digital and AI future is built on five strategic objectives."
   },
-  {
-    name: "Bhanu",
-    title: "CTO | BigEBrains",
-    image: "/lovable-uploads/cto1.jpg",
-    quote: "At BigEBrains, we embrace AI and emerging technologies not just as tools, but as catalysts to reimagine how businesses create value in the digital era. The future is intelligent, adaptive, and customer-centric."
-  },
+  // {
+  //   name: "Bhanu",
+  //   title: "CTO | BigEBrains",
+  //   image: "/lovable-uploads/cto1.jpg",
+  //   quote: "At BigEBrains, we embrace AI and emerging technologies not just as tools, but as catalysts to reimagine how businesses create value in the digital era. The future is intelligent, adaptive, and customer-centric."
+  // },
   {
     name: "Varun",
     title: "CTO | BigEBrains",

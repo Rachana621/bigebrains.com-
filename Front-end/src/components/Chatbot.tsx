@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import Lottie from 'lottie-web';
 import arrowanimation from "../asserts/animations/arrow.json";
+import chatbotAnimation from "../asserts/animations/chatbot_ai.json";
 import { useVoiceRecognition } from '../hooks/useVoiceRecognition';
 
 
@@ -158,6 +159,7 @@ const Chatbot = () => {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const sendButtonRef = useRef<HTMLDivElement>(null);
   const lottieInstanceRef = useRef<any>(null);
+  const chatbotButtonRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -194,6 +196,20 @@ const Chatbot = () => {
       }
     };
   }, [isOpen]); // Re-initialize when chat opens
+
+  useEffect(() => {
+    if (chatbotButtonRef.current) {
+      const animation = Lottie.loadAnimation({
+        container: chatbotButtonRef.current,
+        renderer: 'svg',
+        loop: true,
+        autoplay: true,
+        animationData: chatbotAnimation,
+      });
+
+      return () => animation.destroy();
+    }
+  }, []);
 
   const generateResponse = (message: string) => {
     const lowerMessage = message.toLowerCase();
@@ -303,9 +319,9 @@ const Chatbot = () => {
     <div className="fixed bottom-3 right-5 z-40">
       <button 
         onClick={() => setIsOpen(!isOpen)}
-        className="w-12 h-12 bg-blue-600 rounded-full shadow-lg flex items-center justify-center text-xl text-white hover:bg-blue-700 transition-colors"
+        className="w-20 h-20 flex items-center justify-center transition-transform hover:scale-105 bg-transparent"
       >
-        💬
+        <div ref={chatbotButtonRef} className="w-full h-full scale-150" style={{ filter: 'drop-shadow(0 0 0 transparent)' }} />
       </button>
 
       {isOpen && !minimized && (
@@ -491,17 +507,17 @@ const Chatbot = () => {
       {isOpen && minimized && (
         <div 
           onClick={handleRestore}
-          className="absolute bottom-16 right-0 w-[200px] bg-blue-600 rounded-t-lg shadow-xl flex items-center justify-between px-4 py-2 cursor-pointer"
+          className="absolute bottom-24 right-0 w-[180px] bg-blue-600 rounded-lg shadow-lg flex items-center justify-between px-3 py-2 cursor-pointer hover:bg-blue-700 transition-colors"
         >
           <div className="flex items-center gap-2">
             <img
               src="/Favicon.png"
               alt="BigeBrains AI"
-              className="w-6 h-6 rounded-full bg-white"
+              className="w-6 h-6 rounded-full bg-white p-0.5"
             />
-            <span className="text-white font-medium">BigeBrains AI</span>
+            <span className="font-medium text-white text-sm">BigeBrains AI</span>
           </div>
-          <span className="text-white">▲</span>
+          <span className="text-white text-xs">▲</span>
         </div>
       )}
     </div>

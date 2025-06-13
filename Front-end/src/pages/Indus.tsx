@@ -1,7 +1,11 @@
-import React from "react";
+import React, { useEffect } from "react";
 import Footer from "@/components/Footer";
 
 const Industries = () => {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
     <>
       <div className="px-6 py-12 md:px-16 bg-white">

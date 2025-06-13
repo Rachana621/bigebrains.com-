@@ -11,7 +11,8 @@ const slides = [
 			"Learn to design agentic workflows\nImplement multi-agent systems\nBuild hands-on projects with real-time AI agents",
 	},
 	{
-		image: "https://miro.medium.com/v2/resize:fit:1400/0*_5ug7mUKThcPdMsZ",
+		// image: "https://miro.medium.com/v2/resize:fit:1400/0*_5ug7mUKThcPdMsZ",
+		image: "/lovable-uploads/genrative_ai.webp",
 		title: "Generative AI",
 		subtitle: "Create content with cutting-edge AI models",
 		description:

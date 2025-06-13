@@ -1,9 +1,13 @@
-import React from "react";
+import React, { useEffect } from "react";
 
 import ContactForm from "@/components/ContactForm";
 import Footer from "@/components/Footer";
 
 const Solutions = () => {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
     <div>
       <main className="container mx-auto px-4 py-12">
@@ -12,7 +16,8 @@ const Solutions = () => {
           AI Services & Solutions
         </h1>
         <p className="text-center text-gray-600 text-lg mb-10 max-w-2xl mx-auto">
-          Empower your business with cutting-edge AI technologies designed to streamline operations, enhance decision-making, and drive innovation.
+          Empower your business with cutting-edge AI technologies designed to
+          streamline operations, enhance decision-making, and drive innovation.
         </p>
 
         {/* Gray Card Section */}
@@ -23,10 +28,15 @@ const Solutions = () => {
               Intelligent AI-Powered Solutions for Modern Enterprises
             </h2>
             <p className="text-gray-700 mb-4">
-              Bigebrains leverages the power of artificial intelligence to automate workflows, predict trends, and personalize customer experiences, helping your business scale with confidence.
+              Bigebrains leverages the power of artificial intelligence to
+              automate workflows, predict trends, and personalize customer
+              experiences, helping your business scale with confidence.
             </p>
             <p className="text-gray-700">
-              From machine learning models to natural language processing and data analytics, our AI solutions are tailored to meet your unique business needs — all under a secure and scalable cloud infrastructure.
+              From machine learning models to natural language processing and data
+              analytics, our AI solutions are tailored to meet your unique
+              business needs — all under a secure and scalable cloud
+              infrastructure.
             </p>
           </div>
 

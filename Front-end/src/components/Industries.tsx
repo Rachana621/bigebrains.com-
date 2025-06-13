@@ -70,7 +70,7 @@ const Industries = () => {
 
         <div className="text-center mt-14">
           <Link to="/Indus">
-            <Button variant="outline" className="border-bigebrains-blue text-bigebrains-blue hover:bg-bigebrains-blue hover:text-white px-8 py-6 text-lg">
+            <Button variant="outline" className="border-[#27348B] text-[#27348B] hover:bg-[#27348B] hover:text-white px-8 py-6 text-lg">
               View all industries
             </Button>
           </Link>

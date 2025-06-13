@@ -83,7 +83,7 @@ const Solutions = () => {
         <div className="text-center mt-14">
           <Button
             asChild
-            className="bg-white text-bigebrains-blue border border-white hover:bg-bigebrains-darkblue hover:text-white px-8 py-6 text-lg"
+            className="bg-white text-[#27348B] hover:bg-[#27348B] hover:text-white px-8 py-6 text-lg font-semibold rounded-md transition-colors duration-200 border border-[#27348B]"
           >
             <Link to="/solutions">View All AI Solutions</Link>
           </Button>

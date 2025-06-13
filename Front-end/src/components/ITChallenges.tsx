@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { BrainCog, Users, Cloud, Network } from "lucide-react"; // BrainCog used as AI symbol
+import { BrainCog, Users, Cloud, Network } from "lucide-react";
 import { Link } from 'react-router-dom';
+import { Button } from "@/components/ui/button";
 
 const ITChallenges = () => {
   const [activeTab, setActiveTab] = useState(0);
@@ -102,6 +103,15 @@ const ITChallenges = () => {
               onClick={() => setActiveTab(index)}
             ></button>
           ))}
+        </div>
+        {/* Add View All Industries button */}
+        <div className="text-center mt-14">
+          <Link 
+            to="/industries" 
+            className="inline-block bg-white text-[#27348B] hover:bg-[#27348B] px-8 py-6 text-lg font-semibold rounded-md transition-all duration-200 border border-[#27348B]"
+          >
+            View all books
+          </Link> 
         </div>
       </div>
     </section>

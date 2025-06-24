@@ -229,12 +229,20 @@ const ContactForm = () => {
 
                 <button 
                   type="submit" 
-                  className="w-full py-3 px-4 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-colors duration-200 shadow-md"
+                  className="w-full py-3 px-4 bg-[#27348B] hover:bg-[#1a2364] text-white font-semibold rounded-lg transition-colors duration-200 shadow-md"
                 >
                   Submit
                 </button>
                 {status && (
-                  <p className="text-center mt-2 text-sm text-gray-700">{status}</p>
+                  <p
+                    className={`text-center mt-2 text-sm ${
+                      status.includes("Submitted successfully")
+                        ? "text-green-600"
+                        : "text-gray-700"
+                    }`}
+                  >
+                    {status}
+                  </p>
                 )}
               </form>
             </div>

@@ -1,3 +1,9 @@
+// waster file not used in the project
+
+
+// look at this file for the ITChallenges component
+
+
 import React, { useState } from 'react';
 import { BrainCog, Users, Cloud, Network } from "lucide-react";
 import { Link } from 'react-router-dom';

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import Footer from "@/components/Footer";
 
 const Testimonials = () => {
   // Client testimonials from your image
@@ -88,153 +89,156 @@ const Testimonials = () => {
   }, [studentTestimonials.length]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white py-16">
-      <div className="container mx-auto px-4">
-        {/* Client Testimonials Section */}
-        <div className="text-center mb-16">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">Client Testimonials</h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            See what our clients have to say about BigEBrains' innovative AI solutions
-          </p>
-        </div>
-
-        {/* Client Testimonial Slider */}
-        <div className="max-w-5xl mx-auto overflow-hidden relative mb-24">
-          <div 
-            className="flex transition-transform duration-500 ease-in-out"
-            style={{ transform: `translateX(-${clientIndex * 100}%)` }}
-          >
-            {clientTestimonials.map((testimonial) => (
-              <div 
-                key={testimonial.id}
-                className="min-w-full p-6"
-              >
-                {/* Testimonial Card */}
-                <div className="bg-white rounded-2xl shadow-xl p-8 md:p-12">
-                  <div className="flex flex-col md:flex-row items-center mb-8">
-                    {/* Logo */}
-                    <div className="w-40 h-40 flex-shrink-0 mb-6 md:mb-0 md:mr-8">
-                      <img 
-                        src={testimonial.logo || "/api/placeholder/200/200"} 
-                        alt={`${testimonial.company} logo`} 
-                        className="w-full h-full object-contain"
-                      />
-                    </div>
-                    
-                    {/* Quote */}
-                    <div className="flex-1">
-                      <blockquote className="text-xl md:text-2xl font-medium text-gray-800 mb-6">
-                        "{testimonial.quote}"
-                      </blockquote>
-                      <p className="text-lg text-blue-600 font-semibold">
-                        {testimonial.company}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
+    <>
+      <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white py-16">
+        <div className="container mx-auto px-4">
+          {/* Client Testimonials Section */}
+          <div className="text-center mb-16">
+            <h1 className="text-4xl md:text-5xl font-bold mb-4">Client Testimonials</h1>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              See what our clients have to say about BigEBrains' innovative AI solutions
+            </p>
           </div>
 
-          {/* Indicator Dots for Client Testimonials */}
-          <div className="flex justify-center mt-8 space-x-2">
-            {clientTestimonials.map((_, index) => (
-              <span
-                key={index}
-                className={`h-3 w-3 rounded-full ${
-                  clientIndex === index ? "bg-blue-600" : "bg-gray-300"
-                }`}
-              />
-            ))}
-          </div>
-        </div>
-
-        {/* Student Testimonials Section */}
-        <div className="bg-blue-900 text-white py-16 rounded-3xl mt-20 mb-20">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold mb-4">What Our Students Say</h2>
-              <p className="text-lg text-blue-100 max-w-3xl mx-auto">
-                Hear from our students who have experienced the power of our AI-enhanced learning platform
-              </p>
-            </div>
-
-            {/* Student Testimonial Slider */}
-            <div className="max-w-4xl mx-auto overflow-hidden relative">
-              <div 
-                className="flex transition-transform duration-500 ease-in-out"
-                style={{ transform: `translateX(-${studentIndex * 100}%)` }}
-              >
-                {studentTestimonials.map((student) => (
-                  <div 
-                    key={student.id}
-                    className="min-w-full p-6"
-                  >
-                    {/* Student Testimonial Card */}
-                    <div className="bg-blue-800 rounded-xl p-8 md:p-10">
-                      <div className="flex flex-col items-center">
-                        <div className="mb-6">
-                          <img 
-                            src={student.avatar} 
-                            alt={student.name} 
-                            className="w-20 h-20 rounded-full border-4 border-blue-400"
-                          />
-                        </div>
-                        
-                        <blockquote className="text-lg md:text-xl text-center text-blue-50 mb-6">
-                          "{student.quote}"
+          {/* Client Testimonial Slider */}
+          <div className="max-w-5xl mx-auto overflow-hidden relative mb-24">
+            <div 
+              className="flex transition-transform duration-500 ease-in-out"
+              style={{ transform: `translateX(-${clientIndex * 100}%)` }}
+            >
+              {clientTestimonials.map((testimonial) => (
+                <div 
+                  key={testimonial.id}
+                  className="min-w-full p-6"
+                >
+                  {/* Testimonial Card */}
+                  <div className="bg-white rounded-2xl shadow-xl p-8 md:p-12">
+                    <div className="flex flex-col md:flex-row items-center mb-8">
+                      {/* Logo */}
+                      <div className="w-40 h-40 flex-shrink-0 mb-6 md:mb-0 md:mr-8">
+                        <img 
+                          src={testimonial.logo || "/api/placeholder/200/200"} 
+                          alt={`${testimonial.company} logo`} 
+                          className="w-full h-full object-contain"
+                        />
+                      </div>
+                      
+                      {/* Quote */}
+                      <div className="flex-1">
+                        <blockquote className="text-xl md:text-2xl font-medium text-gray-800 mb-6">
+                          "{testimonial.quote}"
                         </blockquote>
-                        
-                        <div className="text-center">
-                          <p className="font-semibold text-xl text-white mb-1">
-                            {student.name}
-                          </p>
-                          <p className="text-blue-300">
-                            {student.course}
-                          </p>
-                        </div>
+                        <p className="text-lg text-blue-600 font-semibold">
+                          {testimonial.company}
+                        </p>
                       </div>
                     </div>
                   </div>
-                ))}
+                </div>
+              ))}
+            </div>
+
+            {/* Indicator Dots for Client Testimonials */}
+            <div className="flex justify-center mt-8 space-x-2">
+              {clientTestimonials.map((_, index) => (
+                <span
+                  key={index}
+                  className={`h-3 w-3 rounded-full ${
+                    clientIndex === index ? "bg-blue-600" : "bg-gray-300"
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
+
+          {/* Student Testimonials Section */}
+          <div className="bg-blue-900 text-white py-16 rounded-3xl mt-20 mb-20">
+            <div className="container mx-auto px-4">
+              <div className="text-center mb-12">
+                <h2 className="text-3xl md:text-4xl font-bold mb-4">What Our Students Say</h2>
+                <p className="text-lg text-blue-100 max-w-3xl mx-auto">
+                  Hear from our students who have experienced the power of our AI-enhanced learning platform
+                </p>
               </div>
 
-              {/* Indicator Dots for Student Testimonials */}
-              <div className="flex justify-center mt-8 space-x-2">
-                {studentTestimonials.map((_, index) => (
-                  <span
-                    key={index}
-                    className={`h-2 w-2 rounded-full ${
-                      studentIndex === index ? "bg-white" : "bg-blue-500"
-                    }`}
-                  />
-                ))}
+              {/* Student Testimonial Slider */}
+              <div className="max-w-4xl mx-auto overflow-hidden relative">
+                <div 
+                  className="flex transition-transform duration-500 ease-in-out"
+                  style={{ transform: `translateX(-${studentIndex * 100}%)` }}
+                >
+                  {studentTestimonials.map((student) => (
+                    <div 
+                      key={student.id}
+                      className="min-w-full p-6"
+                    >
+                      {/* Student Testimonial Card */}
+                      <div className="bg-blue-800 rounded-xl p-8 md:p-10">
+                        <div className="flex flex-col items-center">
+                          <div className="mb-6">
+                            <img 
+                              src={student.avatar} 
+                              alt={student.name} 
+                              className="w-20 h-20 rounded-full border-4 border-blue-400"
+                            />
+                          </div>
+                          
+                          <blockquote className="text-lg md:text-xl text-center text-blue-50 mb-6">
+                            "{student.quote}"
+                          </blockquote>
+                          
+                          <div className="text-center">
+                            <p className="font-semibold text-xl text-white mb-1">
+                              {student.name}
+                            </p>
+                            <p className="text-blue-300">
+                              {student.course}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Indicator Dots for Student Testimonials */}
+                <div className="flex justify-center mt-8 space-x-2">
+                  {studentTestimonials.map((_, index) => (
+                    <span
+                      key={index}
+                      className={`h-2 w-2 rounded-full ${
+                        studentIndex === index ? "bg-white" : "bg-blue-500"
+                      }`}
+                    />
+                  ))}
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
-        {/* Call to Action Section */}
-        <div className="mt-20 text-center">
-          <h2 className="text-3xl font-bold mb-8">Ready to transform your learning experience?</h2>
-          <Link 
-            to="/contact" 
-            className="bg-blue-600 text-white rounded-full px-8 py-3 font-medium hover:bg-blue-700 transition duration-300 inline-block"
-          >
-            Contact Us Today
-          </Link>
-          <div className="mt-16 flex justify-center">
-            <Link to="/">
-              <img 
-                src="/lovable-uploads/whitebeb.png" 
-                alt="BigEBrains Logo" 
-                className="h-16"
-              />
+          {/* Call to Action Section */}
+          <div className="mt-20 text-center">
+            <h2 className="text-3xl font-bold mb-8">Ready to transform your learning experience?</h2>
+            <Link 
+              to="/contact" 
+              className="bg-blue-600 text-white rounded-full px-8 py-3 font-medium hover:bg-blue-700 transition duration-300 inline-block"
+            >
+              Contact Us Today
             </Link>
+            <div className="mt-16 flex justify-center">
+              <Link to="/">
+                <img 
+                  src="/lovable-uploads/whitebeb.png" 
+                  alt="BigEBrains Logo" 
+                  className="h-16"
+                />
+              </Link>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+      <Footer />
+    </>
   );
 };
 

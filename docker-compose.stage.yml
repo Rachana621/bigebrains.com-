@@ -1,0 +1,11 @@
+version: "3.8"
+
+services:
+  frontend:
+    build:
+      context: ./Front-end
+      dockerfile: Dockerfile
+    container_name: bigebrains-frontend
+    ports:
+      - "3001:80"
+    restart: unless-stopped

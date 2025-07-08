@@ -1,0 +1,30 @@
+name: Deploy to EC2 on Stage Branch Push
+
+on:
+  push:
+    branches:
+      - stage
+
+jobs:
+  deploy:
+    name: Build and Deploy to EC2
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Deploy via SSH to EC2
+      uses: appleboy/ssh-action@v0.1.6
+      with:
+        host: ${{ secrets.EC2_HOST }}
+        username: ${{ secrets.EC2_USER }}
+        key: ${{ secrets.SSH_KEY }}
+        script: |
+          cd /home/ubuntu/stage
+          rm -rf Bigebrains-final
+          git clone git@github.com:BigClasses-stack/Bigebrains-final.git
+          cd /home/ubuntu/stage/Bigebrains-final
+          git checkout stage
+          git pull origin stage
+          
+          chmod +x /usr/local/bin/docker-compose
+          chmod +x deploy.sh
+          ./deploy.sh

@@ -21,4 +21,7 @@ export default defineConfig(({ mode }) => ({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  // Vite's default output directory is 'dist'
+  // If you want to change it to 'build', add:
+  // build: { outDir: 'build' }
 }));

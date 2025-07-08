@@ -71,3 +71,22 @@ Yes it is!
 To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
 
 Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+
+## How can I run this project with Docker?
+
+If you want to run the project using Docker, follow these steps:
+
+1. Make sure you have a `Dockerfile` in your project root.
+2. Build the Docker image:
+   ```sh
+   docker build -t my-app .
+   ```
+3. Run the container:
+   ```sh
+   docker run -p 5173:5173 my-app
+   ```
+   Adjust the port mapping if your app uses a different port.
+
+> **Note:**  
+> By default, Vite outputs the production build to the `dist` directory.  
+> If you are deploying or using Docker, make sure to reference `dist` (not `build`).

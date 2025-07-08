@@ -41,7 +41,8 @@ import IndustriesConsulting from "./pages/inudustriesSolutiosns/indus_consulting
 import IndustriesNonProfit from "./pages/inudustriesSolutiosns/indus_nonprofit.tsx";
 import Chatbot from '@/components/Chatbot';
 import ScrollToTop from "./components/ScrollToTop";
-import FAQ from "./pages/Faq";
+import FAQ from "./pages/Faq";  // Import FAQ page
+import Services from "./components/Services.tsx"; 
 
 const queryClient = new QueryClient();
 
@@ -61,6 +62,8 @@ const App = () => (
           <Route path="/indus" element={<Indus />} /> {/* Add the route for Industries */}
           <Route path="/contact" element={<ContactForm />} />
           <Route path="/staffing-services" element={<StaffingServices />} />
+
+          <Route path="/services" element={<Services />} />
           
 
           <Route path="/recruitment-process" element={<RecruitmentProcess />} />

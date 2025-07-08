@@ -9,6 +9,10 @@ docker-compose -f docker-compose.stage.yml -p stage down
 # Build and start the staging stack
 docker-compose -f docker-compose.stage.yml -p stage up -d --build
 
+# Make sure SSL certificates exist at /etc/letsencrypt/live/stage.bigebrains.com/
+# If not, obtain them using certbot:
+# sudo certbot certonly --nginx -d stage.bigebrains.com
+
 # Test and restart Nginx
 sudo nginx -t
-sudo systemctl restart nginx
+sudo systemctl reload nginx

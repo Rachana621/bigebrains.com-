@@ -1,9 +1,9 @@
-name: Deploy to EC2 on Stage Branch Push
+name: Deploy to EC2 on Prod Branch Push
 
 on:
   push:
     branches:
-      - stage
+      - prod
 
 jobs:
   deploy:
@@ -18,12 +18,12 @@ jobs:
         username: ${{ secrets.EC2_USER }}
         key: ${{ secrets.SSH_KEY }}
         script: |
-          cd /home/ubuntu/stage
+          cd /home/ubuntu/prod
           rm -rf Bigebrains-final
           git clone git@github.com:BigClasses-stack/Bigebrains-final.git
-          cd /home/ubuntu/stage/Bigebrains-final
-          git checkout stage
-          git pull origin stage
+          cd /home/ubuntu/prod/Bigebrains-final
+          git checkout prod
+          git pull origin prod
           
           chmod +x /usr/local/bin/docker-compose
           chmod +x deploy.sh

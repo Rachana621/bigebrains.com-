@@ -24,7 +24,10 @@ jobs:
           cd /home/ubuntu/prod/Bigebrains-final
           git checkout prod
           git pull origin prod
-          
+
+          # Remove existing frontend container if it exists
+          docker rm -f bigebrains-frontend || true
+
           chmod +x /usr/local/bin/docker-compose
           chmod +x deploy.sh
           ./deploy.sh
